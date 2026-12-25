@@ -1,0 +1,687 @@
+<!doctype html>
+<html lang="es">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FelizNavidad.exe — Christmas Edition 2026</title>
+<meta property="og:title" content="🎅 ¡¡¡ FELIZ NAVIDAD 2026 !!!">
+<meta property="og:description"
+    content="Te he enviado un pollo navideño y mis mejores deseos para 2027. Abre bajo tu responsabilidad.">
+<meta property="og:type" content="website">
+<link rel="icon"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='85' font-size='88'%3E🎅%3C/text%3E%3C/svg%3E">
+<style>
+    * {
+        box-sizing: border-box
+    }
+
+    body {
+        margin: 0;
+        color: white;
+        text-align: center;
+        background: #001058 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='104' height='94'%3E%3Ctext x='8' y='32' fill='%23234595' font-size='26'%3E❄%3C/text%3E%3Cpath fill='%23798ada' d='M74 56l2 7 6 2-6 2-2 7-2-7-6-2 6-2Z'/%3E%3C/svg%3E");
+        font: bold 18px 'Comic Sans MS', cursive;
+        cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28'%3E%3Ctext y='22' font-size='21'%3E🎄%3C/text%3E%3C/svg%3E"), auto
+    }
+
+    .win,
+    button,
+    dialog {
+        background: silver;
+        color: black;
+        border: 3px outset #eee;
+        font: bold 15px Arial;
+        padding: 3px
+    }
+
+    button {
+        cursor: pointer;
+        padding: 8px;
+        min-height: 36px
+    }
+
+    button:active {
+        border-style: inset
+    }
+
+    header {
+        background: linear-gradient(90deg, navy, #148aca);
+        text-align: left;
+        color: white;
+        padding: 5px
+    }
+
+    header span {
+        float: right;
+        background: silver;
+        color: black
+    }
+
+    nav {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 4px;
+        padding: 4px
+    }
+
+    input {
+        width: 85px
+    }
+
+    main {
+        max-width: 1120px;
+        margin: auto;
+        padding: 0 10px
+    }
+
+    #lights {
+        display: flex;
+        justify-content: space-around;
+        border-top: 4px solid #060;
+        height: 38px;
+        margin-top: 5px
+    }
+
+    i {
+        width: 13px;
+        height: 22px;
+        border-radius: 50%;
+        background: currentColor;
+        box-shadow: 0 0 12px;
+        border-top: 6px solid #151515;
+        animation: shine 2s infinite alternate
+    }
+
+    @keyframes shine {
+        to {
+            opacity: .42
+        }
+    }
+
+    h1 {
+        font: italic 1000 clamp(35px, 8.4vw, 108px)/1 Impact, 'Arial Black', sans-serif;
+        letter-spacing: -.055em;
+        margin: 12px auto;
+        transform: rotate(-4deg);
+        animation: wobble 4s infinite alternate
+    }
+
+    h1 span {
+        display: inline-block;
+        background: linear-gradient(#fff 3%, #ff0 23%, #ff9700 42%, #ff1659 56%, #f0f 73%, #82ffff 96%);
+        color: transparent;
+        background-clip: text;
+        -webkit-background-clip: text;
+        -webkit-text-stroke: 1px white;
+        filter: drop-shadow(3px 4px #77008c) drop-shadow(3px 4px black)
+    }
+
+    h1 b {
+        display: block;
+        color: #ff0;
+        font-size: 1.04em;
+        text-shadow: 4px 4px red, 8px 8px #600080, 10px 10px black
+    }
+
+    @keyframes wobble {
+        to {
+            transform: rotate(2deg) scale(.96)
+        }
+    }
+
+    .stage,
+    .row {
+        display: flex;
+        align-items: center;
+        justify-content: space-around
+    }
+
+    .stage {
+        position: relative;
+        padding: 15px 0
+    }
+
+    .stage h1 {
+        flex: 1
+    }
+
+    canvas {
+        image-rendering: pixelated;
+        width: 100%;
+        display: block
+    }
+
+    .sprite {
+        background: none;
+        border: none;
+        padding: 0;
+        width: 10%;
+        animation: dance .7s steps(3) infinite alternate
+    }
+
+    .stage .sprite {
+        width: 16%
+    }
+
+    @keyframes dance {
+        from {
+            transform: rotate(-14deg) translateY(4%)
+        }
+
+        to {
+            transform: rotate(13deg) translateY(-10%)
+        }
+    }
+
+    @keyframes spin {
+        to {
+            transform: rotateY(360deg)
+        }
+    }
+
+    @keyframes hop {
+        to {
+            transform: translate(12%, -24%)
+        }
+    }
+
+    @keyframes stretch {
+        to {
+            transform: scale(.8, 1.2)
+        }
+    }
+
+    @keyframes fly {
+        from {
+            left: -130px
+        }
+
+        to {
+            left: 100%
+        }
+    }
+
+    #sky {
+        position: absolute;
+        top: 110px;
+        width: 100%;
+        overflow: hidden;
+        pointer-events: none
+    }
+
+    #sky canvas {
+        width: 96px;
+        position: relative;
+        animation: fly 14s linear infinite
+    }
+
+    h2 {
+        font: italic bold clamp(24px, 4vw, 49px) Times;
+        margin: 4px;
+        color: #0ff;
+        text-shadow: 3px 3px #f0f, 5px 5px black
+    }
+
+    .row {
+        margin: 28px auto 10px
+    }
+
+    .ticker {
+        overflow: hidden;
+        background: black;
+        color: #ff0;
+        border: 4px ridge #0ff;
+        font: bold 20px monospace;
+        padding: 6px
+    }
+
+    .ticker div {
+        width: max-content;
+        animation: scroll 32s linear infinite
+    }
+
+    @keyframes scroll {
+        to {
+            transform: translateX(-50%)
+        }
+    }
+
+    .panel {
+        max-width: 850px;
+        margin: 18px auto
+    }
+
+    .grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 6px;
+        padding: 8px
+    }
+
+    .grid button {
+        font-size: 17px
+    }
+
+    #danger {
+        background: #c00;
+        color: white
+    }
+
+    #chaos {
+        background: yellow
+    }
+
+    #help {
+        background: #ff89db
+    }
+
+    footer {
+        padding: 16px;
+        color: #ff0
+    }
+
+    strong {
+        display: inline-block;
+        color: black;
+        background: repeating-linear-gradient(135deg, #fc0 0 10px, black 10px 20px);
+        padding: 9px
+    }
+
+    strong span {
+        background: #fc0
+    }
+
+    em {
+        display: inline-block;
+        border: 4px double white;
+        border-radius: 50%;
+        background: #c00;
+        transform: rotate(-11deg);
+        padding: 10px
+    }
+
+    code {
+        background: black;
+        color: lime;
+        border: 4px inset silver;
+        padding: 4px;
+        letter-spacing: 4px
+    }
+
+    dialog,
+    #boot {
+        width: min(400px, 94%);
+        text-align: center;
+        box-shadow: 5px 5px black
+    }
+
+    dialog::backdrop {
+        background: #0005
+    }
+
+    #boot {
+        position: fixed;
+        inset: 0;
+        margin: auto;
+        height: fit-content;
+        z-index: 10
+    }
+
+    progress {
+        width: 90%;
+        accent-color: navy
+    }
+
+    .fx {
+        position: fixed;
+        pointer-events: none;
+        z-index: 4;
+        top: -40px;
+        animation: fall linear infinite
+    }
+
+    @keyframes fall {
+        to {
+            transform: translate(3vw, 110vh) rotate(350deg)
+        }
+    }
+
+    .clone {
+        position: fixed;
+        width: min(22vw, 95px);
+        z-index: 3;
+        pointer-events: none
+    }
+
+    .crazy .sprite,
+    .crazy h1 {
+        animation-duration: .35s
+    }
+
+    @media(max-width:650px) {
+        .grid {
+            grid-template-columns: 1fr 1fr
+        }
+
+        .grid button {
+            font-size: 14px
+        }
+
+        .stage .sprite {
+            position: absolute;
+            bottom: 0;
+            width: 18%
+        }
+
+        .stage .sprite:last-child {
+            right: 1%
+        }
+
+        .stage .sprite:first-child {
+            left: 1%
+        }
+
+        h1 {
+            font-size: 10vw
+        }
+
+        .row {
+            flex-wrap: wrap
+        }
+
+        .row .sprite {
+            width: 19%
+        }
+
+        nav button {
+            font-size: 12px;
+            padding: 5px
+        }
+
+        #sky canvas {
+            width: 54px
+        }
+    }
+
+    .stop * {
+        animation: none !important
+    }
+
+    .stop .fx,
+    .stop #sky {
+        display: none
+    }
+
+    .stop .ticker div {
+        width: auto
+    }
+
+    .stop .ticker span+span {
+        display: none
+    }
+</style>
+
+<body>
+    <div class="win">
+        <header>🎄 FelizNavidad.exe — Christmas Edition 2026 <span> _ □ × </span></header>
+        <nav><button id="play">▶ Dulce Navidad.mid</button><input id="vol" aria-label="Volumen" type="range"
+                value="25"><button id="mute">🔊 Silenciar</button><button id="motion"></button><button id="share">📨
+                Compartir</button></nav>
+    </div>
+    <main>
+        <div id="lights"></div>
+        <div class="stage"><button class="sprite" aria-label="Noel"></button>
+            <h1><span>¡¡¡ FELIZ NAVIDAD</span> <b>2026 !!!</b></h1><button class="sprite" aria-label="Noel"></button>
+        </div>
+        <h2>★ ¡Y próspero Año Nuevo 2027! ★</h2>
+        <div class="row"></div>
+        <div class="ticker">
+            <div></div>
+        </div>
+        <section class="win panel">
+            <header>🎁 Panel de control navideño <span>?</span></header>
+            <div class="grid">
+                <button id="danger">⛔ No pulsar hasta 2027</button><button id="summon">🎅 Invocar a Papá
+                    Noel</button><button id="uncle">🍤 Modo cuñado</button>
+                <button id="download">💾 Descargar espíritu navideño</button><button id="scan">🔍 ¿He sido bueno este
+                    año?</button><button id="chaos">🌀 Activar el caos</button>
+            </div><button id="help">🚨 Emergencia navideña</button>
+            <p>Cargando espíritu navideño... 99 %</p>
+        </section>
+        <p>Que el 2027 venga cargado de salud, dinero, felicidad y pocas actualizaciones de Windows.</p>
+        <strong><span>🚧 WEB EN CONSTRUCCIÓN 🚧</span></strong> <em>100 % espíritu navideño</em>
+        <footer>Visitante nº <code>0000042</code> (contando a mi madre 41 veces)<p>Optimizada para Internet Explorer 6.
+                · Certificada oficialmente por el Polo Norte.</p>Ningún reno ha resultado herido durante el desarrollo
+            de esta web.<p>🐔 Pista: escribe TURRON.</p>
+        </footer>
+    </main>
+    <div id="sky"></div>
+    <dialog>
+        <header></header>
+        <p></p><progress hidden></progress><button>Aceptar</button>
+    </dialog>
+    <button class="win" id="boot">
+        <header>💾 Setup.exe</header>
+        <p>Conectando con el Polo Norte...</p><progress max="6" value="0"></progress><br>Saltar »
+    </button>
+    <script>
+        const $ = s => document.querySelector(s), random = a => a[Math.floor(Math.random() * a.length)]
+        const colors = ['yellow', 'cyan', 'magenta', 'lime', 'red']
+        for (let i = 0; i < 32; i++) {
+            const bulb = document.createElement('i')
+            bulb.style.color = colors[i % 5]
+            bulb.style.animationDelay = -i * .4 + 's'
+            $('#lights').append(bulb)
+        }
+        const news = ' ★ Esta página ha consumido el 98 % del presupuesto navideño y el 100 % de nuestro buen gusto. ★ Última hora: se busca la tapa del táper de Nochebuena. '
+        $('.ticker div').innerHTML = ('<span>' + news + '</span>').repeat(2)
+        function sprite(type) {
+            const c = document.createElement('canvas'), ctx = c.getContext('2d')
+            c.width = c.height = 32
+            function box(x, y, w, h, color) {
+                ctx.fillStyle = color
+                ctx.fillRect(x, y, w, h)
+            }
+            const red = '#ff152b', white = 'white', green = '#00e448', gold = '#ffdc00', skin = '#ffba83'
+            if (type === 'Regalo') {
+                box(4, 12, 24, 18, red); box(2, 9, 28, 6, '#ff57be'); box(14, 8, 5, 22, gold)
+                for (const x of [8, 17]) { box(x, 3, 7, 6, gold); box(x + 2, 5, 3, 2, 'purple') }
+            } else if (type === 'Árbol') {
+                box(14, 24, 5, 8, 'brown')
+                for (let j = 0; j < 3; j++)for (let k = 0; k < 6; k++)box(14 - k * 2, 4 + j * 7 + k * 2, 4 + k * 4, 2, k === 5 ? '#008844' : green)
+                for (const [x, y] of [[15, 8], [10, 13], [20, 15], [14, 20], [7, 24], [23, 24]]) box(x, y, 3, 3, x % 2 ? gold : red)
+                box(12, 2, 8, 2, gold); box(15, 0, 2, 6, gold)
+            } else if (type === 'Reno') {
+                for (const x of [5, 15, 20, 26]) { box(x, 3, 2, 22, '#97461e'); box(x - 3, 3, 3, 2, '#97461e') }
+                box(3, 14, 20, 9, '#b66a31'); box(18, 7, 12, 10, '#da8844'); box(21, 9, 2, 3, 'black'); box(27, 13, 5, 4, red); box(0, 12, 5, 5, white)
+            } else {
+                const chicken = type === 'Pollo', snow = type === 'Nieve', elf = type === 'Elfo'
+                const suit = elf ? green : chicken || snow ? white : red
+                for (const x of [6, 19]) box(x, 27, 7, 4, chicken ? 'orange' : 'black')
+                for (let j = 0; j < 6; j++)box(6 + j, 16 - j, 20 - j * 2, 12, suit)
+                for (let j = 0; j < 5; j++) {
+                    box(5 - j, 18 - j, 4, 4, suit); box(23 + j, 18 - j, 4, 4, suit)
+                    box(7 + j * 2, 5 - j, 17 - j * 2, 4, elf ? green : red)
+                }
+                box(24, 4, 5, 5, white); box(5, 7, 21, 3, white)
+                box(8, 10, 16, 7, chicken || snow ? white : skin)
+                for (const x of [11, 19]) box(x, 11, 2, 3, 'black')
+                box(13, 14, 6, 3, chicken || snow ? 'orange' : '#ff7474')
+                if (type === 'Noel') {
+                    box(7, 15, 6, 5, white); box(19, 15, 6, 5, white); box(11, 17, 10, 5, white)
+                    box(6, 23, 20, 3, 'black'); box(14, 22, 5, 5, gold)
+                } else box(10, 17, 12, 3, elf ? gold : red)
+            }
+            return c
+        }
+        const dialog = $('dialog'), bar = $('dialog progress')
+        let timer
+        function popup(title, msg, after) {
+            clearInterval(timer)
+            $('dialog header').textContent = title
+            $('dialog p').textContent = msg
+            bar.hidden = true
+            dialog.onclose = after || null
+            if (!dialog.open) dialog.showModal()
+        }
+        $('dialog button').onclick = () => dialog.close()
+        let reduced = matchMedia('(prefers-reduced-motion: reduce)').matches
+        function motion() {
+            document.body.classList.toggle('stop', reduced)
+            $('#motion').textContent = reduced ? '▶ Animaciones' : 'Ⅱ Pausar animaciones'
+        }
+        motion()
+        $('#motion').onclick = () => { reduced = !reduced; motion() }
+        function particle(symbol, x, y, duration) {
+            const p = document.createElement('span')
+            p.className = 'fx'
+            p.textContent = symbol
+            p.style.left = x + 'px'
+            p.style.color = random(colors)
+            p.style.animationDuration = duration + 's'
+            if (y != null) {
+                p.style.top = y + 'px'
+                p.style.animationIterationCount = 1
+                setTimeout(() => p.remove(), duration * 1000)
+            } else {
+                p.style.color = 'white'
+                p.style.animationDelay = -Math.random() * duration + 's'
+            }
+            document.body.append(p)
+        }
+        for (let i = 0; i < 46; i++)particle(i % 4 ? '•' : '❄', Math.random() * innerWidth, null, 6 + Math.random() * 10)
+        let last = 0
+        onpointermove = e => {
+            if (!reduced && Date.now() - last > 60) {
+                last = Date.now(); particle('★', e.clientX, e.clientY, .85)
+            }
+        }
+        function party() {
+            if (reduced) return popup('Caos en pausa', 'El pollo está gritando por dentro.')
+            document.body.classList.add('crazy')
+            for (let i = 0; i < 90; i++)particle(random(['★', '■', '🎊', '🍤']), Math.random() * innerWidth, -40, 2 + Math.random() * 4)
+            setTimeout(() => document.body.classList.remove('crazy'), 6000)
+        }
+        let clicks = 0
+        function surprise(type) {
+            const c = sprite(type)
+            c.className = 'clone'
+            c.style.cssText = 'width:min(80vw,460px);left:50%;top:50%;transform:translate(-50%,-50%) rotate(-12deg)'
+            document.body.append(c)
+            setTimeout(() => c.remove(), 2400)
+        }
+        function decorate(button, type, index) {
+            button.className = 'sprite'
+            button.setAttribute('aria-label', type)
+            button.append(sprite(type))
+            button.style.animationName = ({ Árbol: 'spin', Regalo: 'hop', Nieve: 'stretch' })[type] || 'dance'
+            button.style.animationDuration = type === 'Árbol' ? '3s' : (.48 + index * .077) + 's'
+            button.onclick = () => {
+                if (type === 'Regalo') popup('¡Paquete abierto!', random(['Un abrazo de los que crujen. ¡Feliz Navidad!', 'Vale por una siesta sin recoger la mesa.', 'Has ganado el último bombón. Disimula.']))
+                else if (type === 'Pollo' && ++clicks % 3 === 0) surprise(type)
+                else button.animate?.(reduced ? [] : [{ transform: 'scale(1.6) rotate(360deg)' }, { transform: 'scale(1)' }], 550)
+            }
+        }
+        document.querySelectorAll('.stage button').forEach((b, i) => decorate(b, 'Noel', i))
+        'Árbol Regalo Nieve Elfo Pollo Reno Elfo Nieve Regalo Árbol'.split(' ').forEach((type, i) => {
+            const b = document.createElement('button')
+            $('.row').append(b); decorate(b, type, i)
+        })
+        $('#sky').append(sprite('Reno'))
+        $('#danger').onclick = () => popup('❌ Error fatal 0x2027', 'Se ha abierto el año antes de tiempo. Pulse Aceptar para volver a meterlo en la caja.', () => { surprise('Pollo'); if (!reduced) party() })
+        $('#summon').onclick = () => {
+            if (document.querySelectorAll('.guest').length >= 12) return popup('Aforo completo', 'El siguiente viene en enero.')
+            const b = document.createElement('button')
+            decorate(b, 'Noel', Math.random() * 6)
+            b.classList.add('clone', 'guest')
+            b.style.left = Math.random() * 72 + 'vw'
+            b.style.top = Math.random() * 68 + 'vh'
+            b.style.pointerEvents = "auto"; b.onclick = () => b.remove()
+            document.body.append(b)
+        }
+        $('#uncle').onclick = () => popup('Cuñado conectado', random(['Eso te lo arreglo yo con una brida.', '¿Este jamón es del bueno o lo abrimos ya?', 'Yo en agosto ya sabía el número del Gordo.', 'Deja el GPS, que por aquí se tarda menos.']))
+        function install(title, result) {
+            popup(title, 'Buscando espacio entre los polvorones…')
+            bar.hidden = false; bar.value = 0; bar.max = 100
+            timer = setInterval(() => {
+                bar.value += 5
+                if (bar.value === 100) popup(title, result)
+            }, 90)
+        }
+        $('#download').onclick = () => install('espiritu.zip • 24 KB', 'Instalado en C:\\Estómago. Reinicie la digestión.')
+        $('#scan').onclick = () => install('Analizando historial de travesuras…', random(['Sobresaliente. Hasta devolviste el táper.', 'Carbón. De chocolate, que nos conocemos.', 'Empate técnico. Decide la abuela.']))
+        $('#chaos').onclick = party
+        $('#help').onclick = () => surprise(random(['Reno', 'Noel']))
+        let keys = ''
+        onkeydown = e => {
+            keys = (keys + e.key.toUpperCase()).slice(-6)
+            if (keys === 'TURRON' || keys === 'TURRÓN') popup('Código secreto', 'Se ha desbloqueado la sobremesa infinita.', () => surprise('Elfo'))
+        }
+        $('#share').onclick = async () => {
+            const url = location.protocol === 'file:' ? 'https://gonzaloiniesta.github.io/navidad-2026.html' : location.href
+            try {
+                if (navigator.share) return await navigator.share({ title: document.title, url })
+                await navigator.clipboard.writeText(url)
+                popup('Compartir', '¡Enlace copiado!')
+            } catch (e) { if (e.name !== 'AbortError') popup('Copia este enlace', url) }
+        }
+        let audio, gain, loop, beat = 0
+        // Estribillo de The One Horse Open Sleigh (Pierpont, 1857).
+        // Cada pareja indica nota MIDI y duración en semicorcheas.
+        const phrase = [[76,2],[76,2],[76,4],[76,2],[76,2],[76,4],
+            [76,2],[79,2],[72,2],[74,2],[76,8],
+            [77,2],[77,2],[77,2],[77,2],[77,2],[76,2],[76,1],[76,1]]
+        const tune = [
+            ...phrase, [76,2],[74,2],[74,2],[76,2],[74,4],[79,4],
+            ...phrase, [79,2],[79,2],[77,2],[74,2],[72,8]
+        ]
+        function volume() {
+            gain.gain.value = $('#mute').getAttribute('aria-pressed') === 'true' ? 0 : $('#vol').value / 800
+        }
+        function tick() {
+            const [note, duration] = tune[beat++ % tune.length]
+            const osc = audio.createOscillator()
+            osc.type = 'square'
+            osc.frequency.value = 440 * 2 ** ((note - 69) / 12)
+            osc.connect(gain)
+            osc.start()
+            osc.stop(audio.currentTime + duration * .11 - .035)
+            loop = setTimeout(tick, duration * 110)
+        }
+        $('#play').onclick = async () => {
+            if (!audio) {
+                audio = new (window.AudioContext || window.webkitAudioContext)()
+                gain = audio.createGain(); gain.connect(audio.destination); volume()
+            }
+            if (loop) {
+                clearTimeout(loop); loop = null
+                $('#play').textContent = '▶ Dulce Navidad.mid'
+                await audio.suspend()
+            } else {
+                await audio.resume(); tick()
+                $('#play').textContent = 'Ⅱ Dulce Navidad.mid'
+            }
+        }
+        $('#vol').oninput = () => { if (audio) volume() }
+        $('#mute').onclick = function () {
+            const muted = this.getAttribute('aria-pressed') !== 'true'
+            this.setAttribute('aria-pressed', String(muted))
+            this.textContent = muted ? '🔇 Dar sonido' : '🔊 Silenciar'
+            if (audio) volume()
+        }
+        const boot = $('#boot')
+        let step = 0
+        const startup = setInterval(() => {
+            $('#boot progress').value = ++step
+            if (step === 6) return boot.click()
+            $('#boot p').textContent = ['', 'Comprobando disponibilidad de renos...', 'Instalando turrón...', 'Descargando villancicos...', 'Localizando al cuñado...', 'Espíritu navideño instalado correctamente.'][step]
+        }, 300)
+        boot.onclick = () => {
+            clearInterval(startup); boot.remove()
+            if (!reduced) $('main').animate([{ transform: 'scale(.1) rotate(-20deg)' }, { transform: 'scale(1)' }], 500)
+        }
+    </script>
+</body>
+
+</html>
